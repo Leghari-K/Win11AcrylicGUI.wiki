@@ -29,12 +29,14 @@ Microsoft provides a XAML definition for the Acrylic material, however, it is mo
 
 We can take a look at the various values and generate the values in VCL forms though,
 the values are,
+```XML
 
-            `BackgroundSource="HostBackdrop"`
-            `TintColor="#FFFF0000"`
-            `TintOpacity="0.8"`
-            `TintLuminosityOpacity="0.5"`
-            `FallbackColor="#FF7F0000"/>`
+            BackgroundSource="HostBackdrop"
+            TintColor="#FFFF0000"
+            TintOpacity="0.8"
+            TintLuminosityOpacity="0.5"
+            FallbackColor="#FF7F0000"/>
+```
 
 In the following sections, we’ll create two different projects in RAD Studio 11 to cover both C++ and Delphi versions of the smoke effect. Since the settings for Acrylic are not the same for both dark and light themes, separate projects are required to be created for light and dark versions for each of the C++ and Delphi versions.
 
@@ -45,23 +47,26 @@ In the following sections, we’ll create two different projects in RAD Studio 1
 To apply the acrylic colors we set our TForm properties to match the stated settings above.
 Upon creating the form, we initialize it with the following settings,
 
-`  TColor bgColor{RGB(248,249,253)};`<br/>
-  `Form1->Color = bgColor;`<br/>
-  `Form1->AlphaBlend = true;`<br/>
-  `Form1->AlphaBlendValue = 250;`<br/>
-  `Edit1->Color = bgColor;`<br/>
-
+```cpp
+  TColor bgColor{RGB(248,249,253)};
+  Form1->Color = bgColor;
+  Form1->AlphaBlend = true;
+  Form1->AlphaBlendValue = 250;
+  Edit1->Color = bgColor;
+```
 The full source code for the light version C++ is hosted on [AcrylicLight.cpp](https://github.com/Leghari-K/Win11AcrylicGUI/blob/main/AcrylicCPPLight/AcrylicLight.cpp).
 
 
 
 The code for the dark version is,
 
-`TColor bgColor{RGB(38,40,44)};`<br/>
-`Form1->Color = bgColor;`<br/>
-`Form1->AlphaBlend = true;`<br/>
-`Form1->AlphaBlendValue = 253;`<br/>
-`Edit1->Color = bgColor;`<br/>
+```cpp
+TColor bgColor{RGB(38,40,44)};
+Form1->Color = bgColor;
+Form1->AlphaBlend = true;
+Form1->AlphaBlendValue = 253;
+Edit1->Color = bgColor;
+```
 
 The full source code for the dark version C++ is hosted on [AcrylicDark.cpp](https://github.com/Leghari-K/Win11AcrylicGUI/blob/main/AcrylicCPPDark/AcrylicDark.cpp).
 
@@ -72,13 +77,15 @@ To achieve the Acrylic Material in Delphi, the same steps apply as above in the 
 
 The code for the dark version would look like this,<br/>
 
-  `bgColor := RGB(38,40,44);`<br/>
-  `Form1.Color := bgColor;`<br/>
-  `Form1.AlphaBlend:= true;`<br/>
-  `Form1.AlphaBlendValue := 253;`<br/>
-  `MakeRounded(Panel1);`<br/>
-  `MakeRounded(Panel2);`<br/>
-  `MakeRounded(Panel3);`<br/>
+```pascal
+  bgColor := RGB(38,40,44);
+  Form1.Color := bgColor;
+  Form1.AlphaBlend:= true;
+  Form1.AlphaBlendValue := 253;
+  MakeRounded(Panel1);
+  MakeRounded(Panel2);
+  MakeRounded(Panel3);
+```
 
 The full source code for the dark version of Delphi is hosted on [Windo11AcrylicDelphiDark.pas](https://github.com/Leghari-K/Win11AcrylicGUI/blob/main/AcrylicDelphiDark/Windo11AcrylicDelphiDark.pas)
 
